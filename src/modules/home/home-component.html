@@ -1,0 +1,27 @@
+<div class="container-fluid">
+  <mat-toolbar color="primary" class="d-flex justify-content-between">
+      <span>🎬 Catálogo de Filmes</span>
+      <div class="nav-buttons">
+        <button mat-button routerLink="dashboard">
+          <mat-icon>movie</mat-icon>
+          Filmes
+        </button>
+        <button mat-button routerLink="atores">
+          <mat-icon>person</mat-icon>
+          Atores
+        </button>
+        <button mat-button routerLink="generos">
+          <mat-icon>category</mat-icon>
+          Gêneros
+        </button>
+        <button mat-button (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          Sair
+        </button>
+      </div>
+  </mat-toolbar>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

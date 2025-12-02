@@ -1,0 +1,65 @@
+<div class="d-flex flex-column align-items-center mt-4">
+  <h1>Catálogo de Filmes</h1>
+  <p>Gerencie as informações dos filmes aqui.</p>
+</div>
+
+<div class="container">
+  <form [formGroup]="form" (ngSubmit)="editing ? atualizarFilme() : adicionarFilme()" class="mb-4">
+    <div class="d-flex">
+      <mat-form-field appearance="outline" class="me-2 flex-grow-1">
+        <mat-label>Título do Filme</mat-label>
+        <input matInput type="text" formControlName="titulo">
+        <mat-error>
+          Título é obrigatório
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="me-2 flex-grow-1">
+        <mat-label>Ano de Lançamento</mat-label>
+        <input matInput type="email" formControlName="anoLancamento">
+        <mat-error>
+          Ano de Lançamento é obrigatório
+        </mat-error>
+      </mat-form-field>
+    </div>
+    <div class="d-flex justify-content-center">
+      <button mat-raised-button color="primary" type="submit">
+        {{ editing ? 'Atualizar Filme' : 'Adicionar Filme' }}
+      </button>
+    </div>
+  </form>
+
+  @if (dados.length === 0) {
+    <p class="text-center mt-2">Nenhum filme cadastrado.</p>
+  } @else {
+    <table class="table table-responsive table-secondary mt-2">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Título</th>
+          <th>Ano</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (dado of dados; track dado.id) {
+          <tr>
+            <td>{{ dado.id }}</td>
+            <td>{{ dado.titulo }}</td>
+            <td>{{ dado.anoLancamento }}</td>
+            <td class="text-end">
+              <button mat-button (click)="editarFilme(dado)">
+                <mat-icon>edit</mat-icon>
+                Editar
+              </button>
+              <button mat-button (click)="deletarFilme(dado)">
+                <mat-icon>delete</mat-icon>
+                Deletar
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

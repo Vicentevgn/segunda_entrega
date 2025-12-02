@@ -1,0 +1,81 @@
+<div class="d-flex flex-column align-items-center mt-4">
+  <h1>🎭 Gerenciamento de Atores</h1>
+  <p>Gerencie as informações dos atores aqui.</p>
+</div>
+
+<div class="container">
+  <div class="form-section">
+    <div class="form-card">
+      <h2>{{ editing ? 'Editar Ator' : 'Adicionar Novo Ator' }}</h2>
+      <form [formGroup]="form" (ngSubmit)="editing ? atualizarAtor() : adicionarAtor()">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nome do Ator</mat-label>
+            <input matInput type="text" formControlName="nome" placeholder="Ex: Leonardo DiCaprio">
+            <mat-error *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+              @if (form.get('nome')?.hasError('required')) {
+                Nome é obrigatório
+              } @else if (form.get('nome')?.hasError('minlength')) {
+                Nome deve ter pelo menos 2 caracteres
+              }
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Biografia</mat-label>
+            <textarea matInput formControlName="biografia" placeholder="Breve biografia do ator..." rows="4"></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="!form.valid">
+            <mat-icon>{{ editing ? 'update' : 'add' }}</mat-icon>
+            {{ editing ? 'Atualizar Ator' : 'Adicionar Ator' }}
+          </button>
+          @if (editing) {
+            <button mat-button type="button" (click)="resetForm()">
+              <mat-icon>cancel</mat-icon>
+              Cancelar
+            </button>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+
+  @if (dados.length === 0) {
+    <div class="empty-state">
+      <mat-icon class="empty-icon">person</mat-icon>
+      <h3>Nenhum ator cadastrado</h3>
+      <p>Comece adicionando seu primeiro ator acima!</p>
+    </div>
+  } @else {
+    <div class="actors-section">
+      <h2>Atores Cadastrados ({{ dados.length }})</h2>
+      <div class="actors-grid">
+        @for (ator of dados; track ator.id) {
+          <div class="actor-card">
+            <div class="actor-header">
+              <h3 class="actor-name">{{ ator.nome }}</h3>
+            </div>
+            @if (ator.biografia) {
+              <p class="actor-biography">{{ ator.biografia }}</p>
+            }
+            <div class="actor-actions">
+              <button mat-button color="primary" (click)="editarAtor(ator)">
+                <mat-icon>edit</mat-icon>
+                Editar
+              </button>
+              <button mat-button color="warn" (click)="deletarAtor(ator)">
+                <mat-icon>delete</mat-icon>
+                Excluir
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

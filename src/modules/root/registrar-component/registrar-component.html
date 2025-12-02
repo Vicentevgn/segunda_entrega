@@ -1,0 +1,40 @@
+<form class="d-flex flex-column" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Nome Completo</mat-label>
+    <input matInput type="text" formControlName="name" placeholder="Digite seu nome completo">
+    <mat-error *ngIf="form.get('name')?.hasError('required') && form.get('name')?.touched">
+      Nome é obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-100 mb-3">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" autocomplete="email" formControlName="email" placeholder="seu@email.com">
+    <mat-error *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched">
+      Email é obrigatório
+    </mat-error>
+    <mat-error *ngIf="form.get('email')?.hasError('email') && form.get('email')?.touched">
+      Digite um email válido
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-100 mb-2">
+    <mat-label>Senha</mat-label>
+    <input matInput autocomplete="new-password" type="password" formControlName="password" placeholder="Mínimo 6 caracteres">
+    <mat-error *ngIf="form.get('password')?.hasError('required') && form.get('password')?.touched">
+      Senha é obrigatória
+    </mat-error>
+    <mat-error *ngIf="form.get('password')?.hasError('minlength') && form.get('password')?.touched">
+      Senha deve ter pelo menos 6 caracteres
+    </mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" class="w-100 mb-2" [disabled]="form.invalid">
+    <mat-icon>person_add</mat-icon>
+    <span>Criar Conta</span>
+  </button>
+
+  <mat-card-actions class="justify-content-center">
+    <small>Já tem uma conta? <a routerLink="/login">Faça login</a></small>
+  </mat-card-actions>
+</form>
