@@ -1,59 +1,109 @@
-# AvaliadorProjetosFront
+# 🎬 Movie Catalog Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Aplicação web desenvolvida com **Angular** para gerenciamento de um catálogo de filmes. O sistema consome uma **REST API** desenvolvida em **Java com Spring Boot**, permitindo o cadastro e gerenciamento de filmes, atores e gêneros por meio de uma interface moderna e responsiva.
 
-## Development server
+O projeto foi desenvolvido com o objetivo de praticar o desenvolvimento de aplicações SPA (Single Page Applications), aplicando conceitos de componentização, consumo de APIs REST, roteamento e organização do código.
 
-To start a local development server, run:
+---
+
+## ✨ Funcionalidades
+
+- 🎬 Cadastro de filmes
+- 📋 Listagem de filmes
+- ✏️ Edição de filmes
+- 🗑️ Remoção de filmes
+- 🎭 Cadastro de atores
+- 👥 Listagem de atores
+- ✏️ Edição de atores
+- 🗑️ Remoção de atores
+- 🎞️ Cadastro de gêneros
+- 🗂️ Listagem de gêneros
+- ✏️ Edição de gêneros
+- 🗑️ Remoção de gêneros
+- 🔗 Associação de atores e gêneros aos filmes
+- 🌐 Consumo de uma REST API
+- 📱 Interface responsiva
+
+---
+
+## 🛠️ Tecnologias
+
+- Angular
+- TypeScript
+- HTML5
+- CSS3
+- Bootstrap
+- Angular Router
+- HttpClient
+
+---
+
+## 📁 Estrutura do Projeto
+
+```text
+src/
+├── app/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── models/
+│   ├── guards/
+│   └── shared/
+├── assets/
+├── environments/
+└── main.ts
+```
+
+A aplicação foi organizada seguindo a arquitetura recomendada pelo Angular, separando responsabilidades entre componentes, serviços, modelos e rotas para facilitar a manutenção e evolução do projeto.
+
+---
+
+## 🚀 Como executar
+
+### Pré-requisitos
+
+- Node.js
+- Angular CLI
+
+### Clone o repositório
+
+```bash
+git clone https://github.com/Vicentevgn/segunda_entrega.git
+
+cd segunda_entrega
+```
+
+### Instale as dependências
+
+```bash
+npm install
+```
+
+### Execute a aplicação
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Após iniciar o servidor, acesse:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+> **Importante:** Para o funcionamento completo da aplicação, a REST API do projeto **movie-catalog-poow2** deve estar em execução.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## 🔗 Backend
 
-To build the project run:
+O frontend consome a API disponível no repositório:
 
-```bash
-ng build
-```
+**movie-catalog-poow2**  
+https://github.com/Vicentevgn/movie-catalog-poow2
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 👨‍💻 Autor
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Desenvolvido por **Vicente Nascimento**.
